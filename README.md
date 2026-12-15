@@ -5,7 +5,7 @@
 ## 文档导航
 
 - [操作手册](./doc/operation-manual.md)：从环境准备、SSH 配置、项目配置到部署、日志和排障的完整使用指南。
-- [v1.4.9 更新日志](./doc/release-notes.md)：每次构建读取当前工具和 Git 认证环境，改进三个平台的工具选择，简化数据备份与恢复。[下载安装包](https://github.com/naweilaike/auto-deploy/releases/tag/v1.4.9)。
+- [v1.4.9 更新日志](./doc/release-notes.md)：每次构建读取当前工具和 Git 认证环境，改进三个平台的工具选择，简化数据备份与恢复，并合并 Windows 更新进度、延长任务 Shell 环境读取等待时间。[下载安装包](https://github.com/naweilaike/auto-deploy/releases/tag/v1.4.9)。
 - [v1.4.8 更新日志归档](./doc/release-notes-v1.4.8.md)：桌面恢复、大量日志显示与目录上传等修复。
 - [Ubuntu 兼容性与验收](./doc/ubuntu-compatibility.md)：修复范围、已验证结果和桌面实测用例。
 - [版本发布步骤](./doc/release-process.md)：正式发版前后的版本号、更新日志、打 tag、Release workflow 和客户端验证流程。

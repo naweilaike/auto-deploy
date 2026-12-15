@@ -70,7 +70,7 @@ Windows 本地命令在后台依次查找 PowerShell 7、Windows PowerShell 5.1 
 
 点击“刷新工具环境”可重新读取初始化脚本和工具路径。JDK 候选来自有效环境变量、PATH 和安装目录，须同时包含 Java 和 javac。同一套 JDK 不重复显示；刷新不覆盖已保存的选择。
 
-“刷新工具环境”用于更新设置页的候选列表，不是运行任务的前置步骤。每次 Web 或 Maven 任务都会重新读取环境；同一任务的 Git 检查、拉取和构建共享这一次读取的结果。macOS/Linux 使用账户登录 Shell 的登录及交互配置导出的变量，读取超时或结果不完整时停止。Windows 沿用上述 PowerShell/CMD 规则，不加载 WSL 或 Git Bash 的配置。应用不复制其他终端窗口里的临时变量；项目和全局指定的构建工具仍优先，但不改变前置 Git 的环境。
+“刷新工具环境”用于更新设置页的候选列表，不是运行任务的前置步骤。每次 Web 或 Maven 任务都会重新读取环境；同一任务的 Git 检查、拉取和构建共享这一次读取的结果。macOS/Linux 使用账户登录 Shell 的登录及交互配置导出的变量，每次 Shell 调用最多等待 15 秒，读取超时或结果不完整时停止；设置页候选探测仍最多等待 5 秒。Windows 沿用上述 PowerShell/CMD 规则，不加载 WSL 或 Git Bash 的配置。应用不复制其他终端窗口里的临时变量；项目和全局指定的构建工具仍优先，但不改变前置 Git 的环境。
 
 ### 2.1 Maven 设置
 
@@ -1047,7 +1047,7 @@ docker compose -f /opt/example/docker-compose.yml logs -f example-app
 3. Ubuntu deb 版本点击 **手动下载** 打开 Release 页面，下载新版 x64 deb，退出应用后通过系统安装器覆盖安装。
 4. macOS 未签名版本会进入手动安装模式，点击 **下载安装包** 下载 DMG，或点击 **手动下载** 打开 Release 页面。
 
-更新下载不会自动开始。Windows / AppImage 下载完成后可重启安装，正常退出应用时也可能安装已下载的更新。AppImage 文件所在目录需要写入权限。deb 不会从应用内调用管理员授权或自动安装。macOS 手动安装时，下载 DMG 后需要退出旧版应用，将新版应用拖拽到 `/Applications` 覆盖旧版，再重新启动确认版本。
+更新下载不会自动开始。Windows / AppImage 下载完成后可重启安装，正常退出应用时也可能安装已下载的更新。Windows 更新器可能先尝试差分下载，再回退完整安装包；界面将两段合并为一条按完整安装包大小计算的单调进度，不代表启动了两次独立更新。AppImage 文件所在目录需要写入权限。deb 不会从应用内调用管理员授权或自动安装。macOS 手动安装时，下载 DMG 后需要退出旧版应用，将新版应用拖拽到 `/Applications` 覆盖旧版，再重新启动确认版本。
 
 Linux 首版提供 x64 的 deb 和 AppImage，面向 Ubuntu 桌面：最低目标为 22.04 LTS，兼容目标包括 24.04、26.04 LTS，尚未全部完成实机验证。推荐安装 deb；AppImage 若提示 FUSE 缺失，可安装当前 Ubuntu 版本的运行依赖，或改用 deb。
 
