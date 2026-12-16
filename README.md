@@ -5,7 +5,8 @@
 ## 文档导航
 
 - [操作手册](./doc/operation-manual.md)：从环境准备、SSH 配置、项目配置到部署、日志和排障的完整使用指南。
-- [v1.4.9 更新日志](./doc/release-notes.md)：每次构建读取当前工具和 Git 认证环境，改进三个平台的工具选择，简化数据备份与恢复，并合并 Windows 更新进度、延长任务 Shell 环境读取等待时间。[下载安装包](https://github.com/naweilaike/auto-deploy/releases/tag/v1.4.9)。
+- [v1.4.10 更新日志](./doc/release-notes.md)：SSH 连接超时支持全局默认与单台覆盖，端口转发和 Nacos SSH 隧道共用设置。[下载安装包](https://github.com/naweilaike/auto-deploy/releases/tag/v1.4.10)。
+- [v1.4.9 更新日志归档](./doc/release-notes-v1.4.9.md)：构建工具与 Git 认证、数据备份与恢复、Windows 更新进度。
 - [v1.4.8 更新日志归档](./doc/release-notes-v1.4.8.md)：桌面恢复、大量日志显示与目录上传等修复。
 - [Ubuntu 兼容性与验收](./doc/ubuntu-compatibility.md)：修复范围、已验证结果和桌面实测用例。
 - [版本发布步骤](./doc/release-process.md)：正式发版前后的版本号、更新日志、打 tag、Release workflow 和客户端验证流程。
@@ -16,7 +17,7 @@
 - **后端项目部署**：支持 Java / Maven 项目打包、`settings.xml`、`JAVA_HOME`、Maven Profile、Maven Goals、自定义环境变量、Git 拉取、上传到服务器、执行部署命令、一键部署、部署流程图、远程重启命令和远程命令预设；任务运行中会锁定部署参数，避免执行期间误改目标模块或命令。
 - **Maven 多模块支持**：可解析 Maven 项目结构，按模块选择打包与部署；模块可独立配置 JAR、Dockerfile、Compose、服务名、部署命令、远程部署根目录和目标服务器，并支持变量替换、批量设置作用范围、复制、添加自定义模块、启停模块、多模块默认并行执行、批量部署和普通模块 / 滚动模块组合执行；已有项目可检测新 Maven 模块后选择加入，并逐项确认模块路径变化。
 - **前端项目部署**：自动读取 `package.json` 脚本，支持 npm / pnpm / yarn / bun 等包管理器，构建后上传指定产物目录，也可手动输入自定义打包脚本；前端详情页同样提供部署流程图，按前端打包、上传和部署命令展示状态。
-- **SSH 配置管理**：支持密码或私钥认证、连接测试、内网 IP 自动获取、收藏、端口转发入口、详情页、用户名/密码/主机/内网 IP 右键复制、配置复制、分组/标签、跳板机链路和多级跳板机，保存时会校验跳板机循环引用；系统支持 `safeStorage` 时会加密保存 SSH 密码。
+- **SSH 配置管理**：支持密码或私钥认证、连接测试、内网 IP 自动获取、收藏、端口转发入口、详情页、用户名/密码/主机/内网 IP 右键复制、配置复制、分组/标签、跳板机链路和多级跳板机。连接超时默认 30 秒，单台配置可单独设置。保存时会校验跳板机循环引用。系统支持 `safeStorage` 时会加密保存 SSH 密码。
 - **SSH 端口转发与活动隧道**：SSH 详情页支持 Local 本地转发、Remote 远程监听和 Dynamic SOCKS5 代理，规则可保存并启动、启动/停止联动、复制为新规则；活动隧道可集中查看、复制、打开或关闭，Nacos SSH 隧道也会纳入统一管理。
 - **Nacos 管理与滚动升级**：支持维护 Nacos 地址、SSH 隧道、默认命名空间、收藏状态与凭据；服务实例按 IP、端口和集群稳定排序，项目升级实例保留用户设置的升级顺序；可查看或上下线实例、管理配置中心，编辑已有配置时先展示发布差异确认，并把 Nacos 配置接入后端项目的滚动升级。
 - **项目与配置管理**：后端项目、前端项目、SSH 配置和 Nacos 配置列表均支持关键字、分组和标签过滤；项目、SSH 与 Nacos 支持收藏，便于在工作台快速进入常用环境。
@@ -527,12 +528,13 @@ publish:
 发布说明和发布流程文档：
 
 - `doc/release-notes.md` 持续维护下一版本的更新草稿；正式发布时整理为目标版本说明，会展示在应用 **关于/更新** 页面并作为 GitHub Release body。
-- `doc/release-notes-v*.md` 保存各版本的更新记录；[v1.4.9 归档](./doc/release-notes-v1.4.9.md)与当前版本说明一致。
+- `doc/release-notes-v*.md` 保存各版本的更新记录，[v1.4.10 归档](./doc/release-notes-v1.4.10.md)与当前版本说明一致。
 - `doc/release-process.md` 记录正式发版步骤，包括版本号更新、tag、Release workflow、产物检查和客户端更新验证。
-- `.github/workflows/release.yml` 在正式发布 GitHub Release 或手动指定 tag 时触发多平台构建。
+- `.github/workflows/release.yml` 在推送版本 tag 或手动指定已有 tag 时构建；四个平台和文档同步全部成功后，
+  才会正式发布源码及公共 Release。
 - `.github/workflows/package-reusable.yml` 会上传安装包、自动更新元数据，并同步发布到公共发布仓库 `naweilaike/auto-deploy`；多平台构建全部成功后，还会把 `README.md` 和 `doc/operation-manual.md` 同步到该仓库主分支代码，不进入 Release 资产。
 
-从 v1.4.8 升到 v1.4.9 是正常的版本升级，可在 **关于/更新** 中检查新版，按当前平台提示操作。v1.4.8 两次同版本安装包之间不提示更新的限制不适用于这次升级。
+从 v1.4.9 升到 v1.4.10，可在 **关于/更新** 中检查新版，按当前平台提示安装。
 
 发布新版本前请确认：
 
